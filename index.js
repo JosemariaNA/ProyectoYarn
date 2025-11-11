@@ -1,13 +1,24 @@
-const express = require('express');
-const app = express();
+const mongoose = require('mongoose');
+const {
+  DB_USER,
+  DB_PASSWORD,
+  DB_HOST,
+  IP_SERVER,
+  API_VERSION
+} = require('./constante');
 
-// Ruta de prueba
-app.get('/', (req, res) => {
-  res.send('¡Hola desde Express!');
-});
+// Construir la URL de conexión
+const DB_URI = `mongodb+srv://${DB_USER}:${DB_PASSWORD}@${DB_HOST}`;
 
-// Inicia el servidor
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
-});
+// Función asíncrona para conectar
+async function conectarDB() {
+  try {
+    await mongoose.connect(DB_URI);
+    console.log("✅ Conexión exitosa a MongoDB");
+  } catch (error) {
+    console.error("❌ Error al conectar con MongoDB:", error);
+    process.exit(1); // Detiene el servidor si no se puede conectar
+  }
+}
+
+conectarDB();
